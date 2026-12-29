@@ -2,6 +2,7 @@ package eva.dev.servlet;
 
 import eva.dev.dao.LecteurDAO;
 import eva.dev.model.Lecteur;
+import eva.dev.util.PasswordUtils;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -53,7 +54,9 @@ import java.util.Locale;
             }
 
             // Création du lecteur
-            Lecteur lecteur = new Lecteur(nom, email, motDePasse);
+            String motDePasseHash = PasswordUtils.hasher(motDePasse);
+
+            Lecteur lecteur = new Lecteur(nom, email, motDePasseHash);
 
             // Vérification et enregistrement
             if (!lecteurDAO.ajouter(lecteur)) {

@@ -3,6 +3,7 @@ package eva.dev.dao;
 import eva.dev.model.Lecteur;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import eva.dev.util.PasswordUtils;
 
 public class LecteurDAO {
 
@@ -33,7 +34,10 @@ public class LecteurDAO {
             Lecteur lecteur = trouverParEmail(email);
 
             if (lecteur != null &&
-                    lecteur.getMotDePasse().equals(motDePasse)) {
+                    PasswordUtils.verifier(
+                            motDePasse,
+                            lecteur.getMotDePasse())) {
+
                 return lecteur;
             }
 
