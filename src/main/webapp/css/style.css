@@ -1,0 +1,901 @@
+/* ==============================================
+   BIBLIOTHEQUE — Premium Library
+   Design : Eva.dev
+   ============================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+
+/* =========================
+   VARIABLES
+========================= */
+
+:root {
+    --primary: #805A3B;
+    --primary-dark: #62432B;
+    --dark: #211F1C;
+    --background: #F5EFE5;
+    --secondary: #DED0BB;
+    --white: #FFFFFF;
+    --text: #332A23;
+    --muted: #756B61;
+    --border: #DCD1C2;
+
+    --success: #28643A;
+    --success-bg: #E1EFE2;
+    --danger: #A63838;
+    --danger-bg: #FAE3E3;
+
+    --font-heading: "Playfair Display", Georgia, serif;
+    --font-body: "Inter", Arial, sans-serif;
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    line-height: 1.25;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================
+   AUTHENTIFICATION
+========================= */
+
+.auth-container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+}
+
+.auth-container::before {
+    content: "";
+    display: block;
+    align-self: stretch;
+    background:
+            linear-gradient(
+                    rgba(33, 31, 28, 0.08),
+                    rgba(33, 31, 28, 0.20)
+            ),
+            url("../images/library.png")
+            center / cover no-repeat;
+    background-color: var(--dark);
+}
+
+.auth-card {
+    width: min(100%, 480px);
+    margin: 0 auto;
+    padding: 48px 40px;
+}
+
+.auth-card h1 {
+    font-size: 32px;
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.auth-card h2 {
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.auth-card > p {
+    color: var(--muted);
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+
+/* =========================
+   FORMULAIRES
+========================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 15px;
+    background: #FCFAF7;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+    color: var(--text);
+    font-size: 14px;
+    transition: border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(128, 90, 59, 0.12);
+}
+
+.form-group input::placeholder {
+    color: #93897D;
+}
+
+.remember-me {
+    margin-bottom: 24px;
+    font-size: 13px;
+}
+
+.remember-me label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+}
+
+.remember-me input {
+    accent-color: var(--primary);
+    width: 16px;
+    height: 16px;
+}
+
+.auth-footer {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.auth-footer a {
+    font-weight: 600;
+}
+
+
+/* =========================
+   BOUTONS
+========================= */
+
+.btn-primary,
+.btn-secondary,
+.btn-ajouter,
+.btn-retirer,
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    transition: background 0.2s,
+    transform 0.2s;
+}
+
+.btn-primary,
+.btn-ajouter {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover,
+.btn-ajouter:hover {
+    background: var(--primary-dark);
+}
+
+.auth-card .btn-primary {
+    width: 100%;
+    padding: 14px;
+}
+
+.btn-secondary {
+    background: transparent;
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-secondary:hover {
+    background: var(--secondary);
+}
+
+.btn-retirer {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.btn-retirer:hover {
+    background: #F2CCCC;
+}
+
+.btn-logout {
+    background: transparent;
+    border-color: #A99A89;
+    color: var(--white);
+}
+
+.btn-logout:hover {
+    background: var(--primary);
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    background: var(--dark);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 20px 6%;
+    border-bottom: 3px solid var(--primary);
+}
+
+.navbar h2 {
+    font-size: 26px;
+    color: var(--background);
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.navbar nav a {
+    color: var(--background);
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.navbar nav a:hover {
+    color: #C9A77E;
+}
+
+
+/* =========================
+   CONTENU PRINCIPAL
+========================= */
+
+.container {
+    width: min(88%, 1200px);
+    margin: 50px auto;
+}
+
+.container h1 {
+    font-size: 38px;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+.container h2 {
+    font-size: 29px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+}
+
+.container > p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   TABLEAUX
+========================= */
+
+.table-container {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #FCFAF7;
+    box-shadow: 0 4px 15px rgba(33, 31, 28, 0.04);
+    margin-top: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+    text-align: left;
+}
+
+thead {
+    background: var(--secondary);
+}
+
+th {
+    padding: 17px 20px;
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+td {
+    padding: 17px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #F0E9DE;
+}
+
+tbody td:nth-child(2) {
+    font-weight: 600;
+}
+
+
+/* =========================
+   BADGES
+========================= */
+
+.badge-disponible,
+.badge-emprunte {
+    display: inline-block;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-disponible {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.badge-emprunte {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+
+/* =========================
+   MESSAGES
+========================= */
+
+.alert {
+    padding: 14px 16px;
+    border-radius: 6px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: var(--success);
+}
+
+.alert-error {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+
+/* =========================
+   PANIER
+========================= */
+
+.panier-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 25px;
+    background: #FCFAF7;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin: 30px 0;
+}
+
+.empty-state h2 {
+    margin: 0 0 12px;
+}
+
+.empty-state p {
+    margin-bottom: 25px;
+    color: var(--muted);
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+    .auth-container {
+        grid-template-columns: 0.8fr 1fr;
+    }
+
+    .auth-card {
+        padding: 35px 25px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .navbar nav {
+        gap: 16px;
+    }
+
+    .container {
+        width: 92%;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .auth-container {
+        display: block;
+    }
+
+    .auth-container::before {
+        height: 200px;
+        background-position: center 45%;
+    }
+
+    .auth-card {
+        padding: 30px 24px;
+    }
+
+    .auth-card h1 {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+
+    .auth-card h2 {
+        font-size: 30px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .navbar nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar nav a {
+        font-size: 14px;
+    }
+
+    .container {
+        margin: 30px auto;
+    }
+
+    .container h1 {
+        font-size: 29px;
+    }
+
+    .container h2 {
+        font-size: 24px;
+    }
+
+    .panier-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .panier-actions button,
+    .panier-actions a {
+        width: 100%;
+    }
+}
+
+
+/* =========================
+   PAGE D'ACCUEIL
+========================= */
+
+.navbar h2 i {
+    margin-right: 10px;
+    color: #C9A77E;
+}
+
+.navbar nav .nav-register {
+    background: var(--primary);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 6px;
+}
+
+.navbar nav .nav-register:hover {
+    background: var(--primary-dark);
+    color: var(--white);
+}
+
+.hero {
+    min-height: 80vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+}
+
+.hero-content {
+    padding: 70px 12%;
+}
+
+.hero-content h1 {
+    font-size: clamp(38px, 4.5vw, 68px);
+    color: var(--dark);
+    margin-bottom: 25px;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: var(--primary);
+    font-style: italic;
+}
+
+.hero-content p {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 480px;
+    margin-bottom: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-actions .btn-primary {
+    gap: 12px;
+}
+
+.hero-image {
+    height: 100%;
+    min-height: 550px;
+    overflow: hidden;
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 22px 6%;
+    color: var(--background);
+    background: var(--dark);
+    font-size: 13px;
+}
+
+
+/* =========================
+   ACCUEIL RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        padding: 55px 7%;
+    }
+
+    .hero-image {
+        height: 350px;
+        min-height: 0;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions a {
+        width: 100%;
+    }
+}
+
+/* =========================
+   CATALOGUE
+========================= */
+
+.catalogue-heading {
+    margin-bottom: 35px;
+}
+
+.catalogue-heading h2 {
+    margin-top: 20px;
+}
+
+.catalogue-heading p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+
+/* =========================
+   BOOKS GRID
+========================= */
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.book-card {
+    display: flex;
+    flex-direction: column;
+    background: #FCFAF7;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(33, 31, 28, 0.10);
+}
+
+
+/* =========================
+   BOOK COVER
+========================= */
+
+.book-cover {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+    background: var(--secondary);
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.book-card:hover .book-cover img {
+    transform: scale(1.04);
+}
+
+.book-number {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--dark);
+    color: var(--white);
+    padding: 4px 9px;
+    font-size: 11px;
+    border-radius: 4px;
+}
+
+
+/* =========================
+   BOOK INFORMATION
+========================= */
+
+.book-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    padding: 20px;
+}
+
+.book-content h3 {
+    font-size: 21px;
+    margin-top: 12px;
+    margin-bottom: 8px;
+    color: var(--dark);
+}
+
+.book-author {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.book-content form {
+    width: 100%;
+    margin-top: auto;
+}
+
+.book-content .btn-ajouter {
+    width: 100%;
+    gap: 8px;
+}
+
+.btn-indisponible {
+    margin-top: auto;
+    width: 100%;
+    padding: 11px 15px;
+    border: none;
+    border-radius: 6px;
+    background: #E7E2DB;
+    color: #756B61;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: not-allowed;
+}
+
+.btn-indisponible i {
+    margin-right: 6px;
+}
+
+.navbar nav i {
+    margin-right: 6px;
+}
+
+
+/* =========================
+   CATALOGUE RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+
+    .books-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+
+    .books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .book-cover {
+        height: 320px;
+    }
+}
+
+/* =========================
+   MES EMPRUNTS
+========================= */
+
+.navbar nav .nav-active {
+    color: #D5B48D;
+}
+
+.emprunts-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--secondary);
+    color: var(--primary-dark);
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.emprunts-summary i {
+    font-size: 18px;
+}
+
+.badge-emprunt-actif {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--success-bg);
+    color: var(--success);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.emprunt-date {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.emprunt-date i {
+    color: var(--primary);
+    font-size: 20px;
+}
+
+.emprunt-date span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.emprunt-date strong {
+    display: block;
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.emprunt-empty-icon {
+    font-size: 45px;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
